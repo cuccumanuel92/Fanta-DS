@@ -18,12 +18,13 @@ export default defineConfig({
     name: "Fanta DS",
     short_name: "Fanta DS",
     description: "Il tuo direttore sportivo per il fantacalcio.",
-    theme_color: "#111827",
-    background_color: "#111827",
+    theme_color: "#11111C",
+    background_color: "#11111C",
     display: "standalone",
     start_url: "/",
     scope: "/",
     icons: [
+      { src: "/fds-brand.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },
       { src: "/pwa-192x192.png", sizes: "192x192", type: "image/png" },
       { src: "/pwa-512x512.png", sizes: "512x512", type: "image/png" },
       {
@@ -33,7 +34,7 @@ export default defineConfig({
         purpose: "maskable",
       },
     ],
-  version: "0.0.2",
+  version: "0.0.3",
 },
   workbox: {
     navigateFallback: "/index.html",
