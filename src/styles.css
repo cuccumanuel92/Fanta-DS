@@ -697,7 +697,5 @@ html, body {
   justify-content: space-evenly !important;
   width: 100%;
 }
-/* DEBUG: se vedi un bordo rosa enorme sul campo, questo CSS è quello caricato */
-.pitchField{
-  outline: 6px solid rgb(237, 249, 57) !important;
-}
+
+:root{--bg:#11111C;--panel:#202033;--panel-strong:#202033;--text:#F5F5FA;--muted:#B5B3C5;--yellow:#F6B94C;--brand:#A78BFA;color-scheme:dark}html,body{background:#11111C;min-height:100%}.topbar,.modal,.modalCard{background:#202033}.pillActive,.btnGhostActive{background:#7954E933;color:#C4B5FD;border-color:#7954E9}.btnPrimary{background:#7954E9;color:white}.brandLogo{width:42px;height:42px}.brandTitle{color:#F5F5FA}.brandBadge{color:#C4B5FD}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #A78BFA;outline-offset:3px}
