@@ -1,4 +1,5 @@
-import raw from "../data/fc_stats_flat.json";
+const sources = import.meta.glob("../data/fc_stats_flat.json", { eager: true, import: "default" });
+const raw = sources["../data/fc_stats_flat.json"] ?? [];
 
 export type FcStat = {
   id: string;
@@ -31,7 +32,9 @@ const norm = (s: string) =>
 export const makeKey = (role: string, name: string, team: string) =>
   `${role}|${norm(name)}|${norm(team)}`;
 
-const stats = raw as FcStat[];
+const stats = Array.isArray(raw) ? raw as FcStat[] : [];
+export const statsAvailable = stats.length > 0;
+if (!statsAvailable) console.warn("FantaDS: statistiche storiche non disponibili; nessun dato sintetico utilizzato.");
 
 export const statsByKey = new Map<string, FcStat>(
   stats.map((s) => [makeKey(s.role, s.name, s.team), s])
