@@ -9,13 +9,13 @@ export default function AppShell() {
       {/* TOPBAR stile render */}
       <header className="topbar">
         <div className="brand">
-          <img src="/logo.png" className="brandLogo" alt="Fanta DS" />
+          <img src="/fds-brand.svg" className="brandLogo" alt="Fanta DS" />
 
           <div className="brandText">
             <div className="brandTitleRow">
-              <div className="brandTitle">Fanta DS</div>
+              <div className="brandTitle">FantaDS</div>
               <span className="brandBadge">BETA</span>
-              <span className="buildTag">build 18-01 · 01:12</span>
+              <span className="buildTag">revival · beta</span>
             </div>
             <div className="brandSub">DREAM QSE League</div>
           </div>
