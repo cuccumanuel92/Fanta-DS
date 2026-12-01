@@ -27,6 +27,7 @@ type WindowType = "PRE_ASTA" | "ASTA" | "POST_ASTA" | "NORMALE";
 const ROLE_MIN: Record<Role, number> = { P: 2, D: 6, C: 6, A: 4 };
 
 // MVP: finestra hardcoded (poi la renderemo configurabile)
+const verifiedMarketData = false; // Static MVP data has no verified season or league provenance.
 const windowNow: {
   type: WindowType;
   canTrade: boolean;
@@ -131,6 +132,7 @@ export default function Moves() {
 
   // ---- Suggerimento 1: trade/acquisto ----
   const tradeSuggestion = useMemo(() => {
+    if (!verifiedMarketData) return null;
     if (!windowNow.canTrade && !windowNow.canBuyForCredits) return null;
 
     const need: Role | null = needRoles[0] ?? null;
@@ -175,6 +177,7 @@ export default function Moves() {
 
   // ---- Suggerimento 2: busta chiusa su svincolato ----
   const freeAgentSuggestion = useMemo(() => {
+    if (!verifiedMarketData) return null;
     if (!windowNow.canFreeAgents) return null;
 
     const need: Role | null = needRoles[0] ?? null;
@@ -208,7 +211,7 @@ export default function Moves() {
             <div>
               <div className="h1">Mossa consigliata</div>
               <div className="sub">
-                Finestra: {windowNow.type} • chiude tra: {windowNow.closesInLabel}
+                Mercato non verificato — dati dimostrativi
               </div>
             </div>
             <span className="badge">BETA</span>
@@ -217,7 +220,7 @@ export default function Moves() {
 
         <div className="cardBody">
           <div style={{ fontWeight: 900, marginBottom: 6 }}>Perché</div>
-          <div className="sub">{why}</div>
+          <div className="sub">{verifiedMarketData ? why : "Suggerimenti sospesi: mancano dati aggiornati e regole di lega verificate."}</div>
 
           <div className="card" style={{ marginTop: 12 }}>
             <div className="cardBody">
@@ -255,7 +258,7 @@ export default function Moves() {
                   Offerta consigliata: <b>{freeAgentSuggestion.offer}</b> crediti
                 </div>
               ) : (
-                <div className="sub">Nessun svincolato utile trovato nel ruolo in emergenza.</div>
+                <div className="sub">Nessuna valutazione disponibile con dati verificati.</div>
               )}
             </div>
           </div>
@@ -264,8 +267,7 @@ export default function Moves() {
             <div className="cardBody">
               <div style={{ fontWeight: 900, marginBottom: 6 }}>Vincoli finestra</div>
               <div className="sub">
-                Scambi: {windowNow.canTrade ? "✅" : "❌"} • Acquisti a crediti: {windowNow.canBuyForCredits ? "✅" : "❌"} •
-                Svincolati: {windowNow.canFreeAgents ? "✅" : "❌"} • Svincoli: {windowNow.canDrop ? "✅" : "❌"}
+                Regole della finestra non verificate.
               </div>
             </div>
           </div>
