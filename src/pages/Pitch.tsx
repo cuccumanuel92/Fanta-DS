@@ -127,11 +127,11 @@ const selectedStats: FcStat | null = useMemo(() => {
     const needP = byRole("P").length < 2;
 
     const arr: string[] = [];
-    if (needA) arr.push("Attacco sotto soglia: rischio emergenza tra 2–3 giornate.");
+    if (needA) arr.push("Attacco sotto la soglia numerica dimostrativa.");
     if (needC) arr.push("Centrocampo corto: valuta una copertura da voto.");
     if (needD) arr.push("Difesa borderline: priorità titolari con minutaggio.");
     if (needP) arr.push("Portieri sotto soglia: intervento urgente.");
-    if (!arr.length) arr.push("Nessuna emergenza evidente: controlla solo titolarità e diffide.");
+    if (!arr.length) arr.push("Soglie numeriche rispettate; titolarità e diffide non verificate.");
 
     return arr;
   }, [myPlayers]);
@@ -227,19 +227,19 @@ const selectedStats: FcStat | null = useMemo(() => {
 </div>
 
               <div className="line lineMid">
-  {attLine.map((p) => (
+  {midLine.map((p) => (
     <PlayerChip key={p.id} p={p} onClick={() => p.id.startsWith("empty-") ? null : setSelected(p)} />
   ))}
 </div>
 
               <div className="line lineDef">
-  {attLine.map((p) => (
+  {defLine.map((p) => (
     <PlayerChip key={p.id} p={p} onClick={() => p.id.startsWith("empty-") ? null : setSelected(p)} />
   ))}
 </div>
 
               <div className="line lineGk">
-  {attLine.map((p) => (
+  {gkLine.map((p) => (
     <PlayerChip key={p.id} p={p} onClick={() => p.id.startsWith("empty-") ? null : setSelected(p)} />
   ))}
 </div>
@@ -273,8 +273,7 @@ const selectedStats: FcStat | null = useMemo(() => {
         </div>
       ) : (
         <div className="sub">
-          Nessuna statistica trovata (match nome/squadra).  
-          Se mi dici un esempio di giocatore che non matcha, aggiustiamo la normalizzazione.
+          Statistiche non disponibili per questo giocatore. Nessuna valutazione automatica.
         </div>
       )}
     </div>
