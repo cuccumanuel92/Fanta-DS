@@ -47,10 +47,10 @@ export default function Home() {
         <div className="cardBody">
           <div className="row" style={{ justifyContent: "space-between" }}>
             <div style={{ fontWeight: 900 }}>Finestra mercato</div>
-            <span className="badge">chiude tra: 2g 4h</span>
+            <span className="badge">Non verificata</span>
           </div>
           <div className="sub" style={{ marginTop: 8 }}>
-            Pre-asta: scambi + svincoli aperti (demo). Deadline svincoli: domani 19:00.
+            Dati dimostrativi: nessuna scadenza reale verificata.
           </div>
         </div>
       </div>
@@ -62,7 +62,7 @@ export default function Home() {
             <div>
               <div className="h1">Dashboard</div>
         
-              <div className="sub">{myTeam} • Stato rosa</div>
+              <div className="sub">{myTeam} • Rosa dimostrativa</div>
             </div>
             <span className="badge">BETA</span>
           </div>
@@ -80,7 +80,7 @@ export default function Home() {
             <div className="cardBody">
               <div style={{ fontWeight: 900, marginBottom: 6 }}>Suggerimento rapido (demo)</div>
               <div className="sub">
-                Se sei corto in attacco, punta a un profilo “da voto” prima della deadline e tieni crediti per l’asta.
+                Analisi di mercato sospesa fino alla disponibilità di dati aggiornati.
               </div>
 
               <div className="row" style={{ gap: 10, marginTop: 12 }}>
